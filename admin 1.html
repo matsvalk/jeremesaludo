@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Library System</title>
+    <link rel="stylesheet" href="admin 2.css">
+</head>
+<body>
+    <!-- Floating Book Animation -->
+    <div class="floating-books" id="floatingBooks"></div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+    
+    <header>
+        <div class="logo">
+            <img src="images.png" alt="Library Logo">
+            <h1>Academy Library System</h1>
+        </div>
+        <div id="userGreeting">
+            Welcome! Please login or register.
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="home">Home</div>
+            <div class="tab" data-tab="books">Browse Books</div>
+            <div class="tab" data-tab="login">Login</div>
+            <div class="tab" data-tab="register">Register</div>
+            <div class="tab" data-tab="dashboard" style="display:none;">My Dashboard</div>
+        </div>
+        
+        <div class="tab-content active" id="home">
+            <h2>Welcome to Our Library</h2>
+            <p>The Academy Library System provides students and faculty with access to a vast collection of books, journals, and digital resources.</p>
+            
+            <div style="margin: 30px 0; text-align: center;">
+                <img src="https://cdn-icons-png.flaticon.com/512/3652/3652191.png" alt="Library Illustration" style="height: 150px; animation: float 4s ease-in-out infinite;">
+            </div>
+            
+            <h3>Library Hours</h3>
+            <ul style="margin: 15px 0 15px 20px;">
+                <li>Monday - Friday: 8:00 AM - 8:00 PM</li>
+                <li>Saturday: 9:00 AM - 5:00 PM</li>
+                <li>Sunday: Closed</li>
+            </ul>
+            
+            <h3>Services</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin: 20px 0;">
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid var(--secondary-color);">
+                    <h4>Book Borrowing</h4>
+                    <p>Students can borrow up to 5 books for 2 weeks.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid var(--secondary-color);">
+                    <h4>Study Spaces</h4>
+                    <p>Quiet study areas and group study rooms available.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid var(--secondary-color);">
+                    <h4>Research Help</h4>
+                    <p>Librarians available to assist with research projects.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; border-left: 4px solid var(--secondary-color);">
+                    <h4>Digital Resources</h4>
+                    <p>Access to e-books, journals, and databases.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="books">
+            <h2>Our Book Collection</h2>
+            <p>Browse our extensive collection of books across various subjects.</p>
+            
+            <div style="margin: 20px 0;">
+                <input type="text" id="bookSearch" placeholder="Search books by title, author or subject..." style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ddd;">
+            </div>
+            
+            <div class="book-list" id="bookList">
+                <!-- Books will be dynamically added here -->
+            </div>
+        </div>
+        
+        <div class="tab-content" id="login">
+            <h2>Student Login</h2>
+            <p>Login to access your library account, borrow books, and view your reading history.</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Student ID or Email</label>
+                    <input type="text" id="loginEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        
+        <div class="tab-content" id="register">
+            <h2>Student Registration</h2>
+            <p>Register with the library system to borrow books and access digital resources.</p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regStudentId">Student ID</label>
+                    <input type="text" id="regStudentId" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regDepartment">Department</label>
+                    <select id="regDepartment" required>
+                        <option value="">Select Department</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Business">Business</option>
+                        <option value="Arts">Arts</option>
+                        <option value="Science">Science</option>
+                        <option value="Medicine">Medicine</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" required>
+                </div>
+                
+                <button type="submit">Register</button>
+            </form>
+        </div>
+        
+        <div class="tab-content" id="dashboard">
+            <div class="dashboard">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=3498db&color=fff" alt="User Avatar" id="userAvatar">
+                    </div>
+                    <h3 id="userName">John Doe</h3>
+                    <p id="userDepartment">Computer Science</p>
+                    
+                    <div class="user-details">
+                        <p><strong>Student ID:</strong> <span id="userStudentId">CS2021001</span></p>
+                        <p><strong>Email:</strong> <span id="userEmail">john.doe@example.com</span></p>
+                        <p><strong>Member Since:</strong> <span id="userJoinDate">2023-01-15</span></p>
+                    </div>
+                    
+                    <button style="margin-top: 20px; background-color: var(--accent-color);" id="logoutBtn">Logout</button>
+                </div>
+                
+                <div class="user-books">
+                    <h3>My Borrowed Books</h3>
+                    <div id="borrowedBooksList">
+                        <p>You currently have no borrowed books.</p>
+                    </div>
+                    
+                    <h3 style="margin-top: 30px;">Reading History</h3>
+                    <div id="readingHistoryList">
+                        <p>Your reading history will appear here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Academy Library System. All rights reserved.</p>
+    </footer>
+    
+    <script src="admin 3.js"></script>
+</body>
+</html>
